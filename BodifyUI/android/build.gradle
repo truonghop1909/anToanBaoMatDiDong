@@ -1,0 +1,36 @@
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.buildDir = "../build"
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+subprojects {
+    project.evaluationDependsOn(":app")
+}
+
+subprojects {
+    def setCompileSdk = { proj ->
+        if (proj.extensions.findByName("android") != null) {
+            proj.android {
+                compileSdkVersion 37
+            }
+        }
+    }
+
+    if (project.state.executed) {
+        setCompileSdk(project)
+    } else {
+        project.afterEvaluate { proj ->
+            setCompileSdk(proj)
+        }
+    }
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}

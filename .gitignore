@@ -1,0 +1,28 @@
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Secrets & environment
+.env
+.env.*
+!.env_example
+!env_example
+*.jks
+*.keystore
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Flutter / Android build outputs
+build/
+.dart_tool/
+*.apk
+*.aab
+*.ipa
+android/local.properties

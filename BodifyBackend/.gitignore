@@ -1,0 +1,99 @@
+# ============================================================
+# Environment variables
+# ============================================================
+.env
+.env.local
+.env.*.local
+# Any other spelling of an env file (.env_sg held the Singapore project's
+# keys and matched none of the lines above).
+.env*
+
+# ============================================================
+# Python
+# ============================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environment
+venv/
+env/
+ENV/
+.venv/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+
+# ============================================================
+# Testing / coverage
+# ============================================================
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# ============================================================
+# IDE / Editor
+# ============================================================
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+
+# Dev Containers
+.devcontainer/*.local.json
+
+# ============================================================
+# OS
+# ============================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ============================================================
+# Logs
+# ============================================================
+*.log
+logs/
+
+# ============================================================
+# Docker
+# ============================================================
+# (named volumes are managed by Docker, không cần ignore gì thêm ở đây)
+
+# ============================================================
+# Database
+# ============================================================
+*.sqlite3
+*.db
+
+# ============================================================
+# Alembic (nếu sau này dùng migration)
+# ============================================================
+# alembic/versions/*.pyc
+
+r2 upload
+media/
+api_list.md
+# Database dumps for the hosted-Supabase migration. Schema is worth keeping;
+# the multi-MB catalog dumps are regenerable from sql_script + the live DB.
+migrate/*.sql
+migrate/dump.err
+
+# Reference archives dropped in for research, not part of the project.
+*.zip
+
+# ============================================================
+# Crawled datasets and one-off scripts
+# ============================================================
+data/
+scripts/
